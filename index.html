@@ -212,16 +212,18 @@
     <p class="project-date">February 2026</p>
     <h3 class="project-name">Self-Balancing Inverted Pendulum</h3>
     <p class="project-desc">
-      Fully 3D-printed two-wheel inverted pendulum platform. Closed-loop PID control on Arduino
-      using IMU-based tilt estimation achieves real-time dynamic balance. Step-disturbance testing
-      was used to tune gains for minimal overshoot and fast settling time.
+      A two-wheel balancing robot, built twice. The first was tuned by hand over days. For the redesign,
+      I derived the equations of motion with Lagrangian mechanics, simulated the robot in MATLAB, and
+      chose Kp and Kd with LQR. The redesigned robot balances for a couple of seconds and still wobbles.
     </p>
     <div class="project-tools">
-      <span class="tool-tag">Arduino</span>
-      <span class="tool-tag">IMU</span>
-      <span class="tool-tag">PID control</span>
+      <span class="tool-tag">MATLAB</span>
+      <span class="tool-tag">Lagrangian mechanics</span>
+      <span class="tool-tag">LQR</span>
+      <span class="tool-tag">Fusion 360</span>
       <span class="tool-tag">3D Printing</span>
     </div>
+    <a href="balancing-robot/" class="project-link">Read the full case study →</a>
   </div>
 </div>
 
@@ -361,88 +363,47 @@
   </div>
 </section>
 
-<!-- BBOT SPOTLIGHT -->
+<!-- BBOT SPOTLIGHT — short summary; the full write-up lives at balancing-robot/ -->
 <section id="bbot">
   <div class="container">
     <p class="section-label">Featured Project</p>
     <div class="bbot-header fade-up">
       <div>
-        <p class="project-date">February 2026</p>
-        <h2 class="section-title">Self-Balancing<br><strong>Inverted Pendulum</strong></h2>
+        <p class="project-date">Case study · December 2026</p>
+        <h2 class="section-title">Self-Balancing<br><strong>Robot</strong></h2>
       </div>
-      <p class="bbot-intro">
-        A fully 3D-printed two-wheel balancing robot controlled by a closed-loop PID system. people usually dont design the chasis of their bslsncing robot themselves so I decided to give it a try.
-        The platform achieves real-time dynamic balance using IMU-based tilt estimation,
-        with tuned gains for minimal overshoot and fast disturbance rejection.
-      </p>
-    </div>
-
-<!-- VIDEO -->
-<div class="bbot-video-wrap fade-up">
-  <video controls muted width="100%" playsinline id="bbot-video">
-    <source src="assets/Bbot%20move.mp4" type="video/mp4">
-    Your browser doesn't support video playback.
-  </video>
-</div>
-  <!-- IMAGE GALLERY -->
-<div class="bbot-gallery fade-up">
-  <div class="bbot-gallery-main">
-    <img src="assets/Bbot V3.png" alt="Self-balancing robot — front view">
-  </div>
-  <div class="bbot-gallery-side">
-    <div class="bbot-gallery-thumb">
-      <img src="assets/Balanceing.png" alt="Robot balancing upright">
-    </div>
-    <div class="bbot-gallery-thumb">
-      <img src="assets/ogbot.jpeg" alt="Robot build detail">
-    </div>
-  </div>
-</div>
-
-    <!-- TECHNICAL DEEP DIVE -->
-    <div class="bbot-tech fade-up">
-      <div class="bbot-tech-block">
-        <p class="bbot-tech-label">Control System</p>
-        <h3 class="bbot-tech-title">PID Balance Loop</h3>
-        <p class="bbot-tech-body">
-          An MPU-6050 IMU provides accelerometer and gyroscope data,
-          fused by a two-state Kalman filter that estimates the tilt angle while continuously tracking and removing gyro bias.
-          The Arduino runs a discrete PID loop every cycle — timing each step from a
-          microsecond clock — and drives the motors to hold the robot at vertical.
+      <div>
+        <p class="bbot-intro">
+          My first balancing robot only worked after days of guessing. This time I started with the math: I derived the equations of motion by hand, simulated the robot in MATLAB, and used the simulation to find what breaks it before I tune the hardware. The redesigned robot balances for a couple of seconds and still wobbles.
         </p>
-        <!-- 📝 EDIT: Update with your actual tuned values -->
-        <div class="bbot-gains">
-          <div class="bbot-gain"><span class="gain-label">Kp</span><span class="gain-val">90</span></div>
-          <div class="bbot-gain"><span class="gain-label">Ki</span><span class="gain-val">0.2</span></div>
-          <div class="bbot-gain"><span class="gain-label">Kd</span><span class="gain-val">6</span></div>
+        <div class="bbot-cta">
+          <a href="balancing-robot/" class="btn btn-primary">Read the full case study</a>
         </div>
       </div>
-
-      <div class="bbot-tech-block">
-        <p class="bbot-tech-label">Hardware</p>
-        <h3 class="bbot-tech-title">Mechanical &amp; Electronics</h3>
-        <ul class="bbot-spec-list">
-          <!-- 📝 EDIT: Update with your actual components -->
-          <li><span class="spec-key">MCU</span><span class="spec-val">Arduino UNO R3 / Uno</span></li>
-          <li><span class="spec-key">IMU</span><span class="spec-val">MPU-6050 (I²C)</span></li>
-          <li><span class="spec-key">Motors</span><span class="spec-val">2x TT gear motors/ encoders</span></li>
-          <li><span class="spec-key">Driver</span><span class="spec-val">DRV 8833 H-bridge</span></li>
-          <li><span class="spec-key">Power</span><span class="spec-val">4x AA (motor supply)</span></li>
-          <li><span class="spec-key">Frame</span><span class="spec-val">PLA Frame TPU foam tires</span></li>
-        </ul>
-      </div>
-
-      <div class="bbot-tech-block">
-        <p class="bbot-tech-label">Tuning &amp; Testing</p>
-        <h3 class="bbot-tech-title">Step-Disturbance Method</h3>
-        <p class="bbot-tech-body">
-Gains were tuned iteratively by applying step disturbances (hand pushes) and observing behavior. 
-          Kp was raised until oscillation appeared, then Kd was increased to damp it. 
-          Ki was added last to eliminate steady-state lean. 
-          Final validation used serial-plotted angle data to confirm settling time and overshoot were within acceptable bounds.
-        </p>
-      </div>
     </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="bbot-compare fade-up">
+      <figure>
+        <img src="balancing-robot/images/first-robot-photo.jpg" alt="Before: my first robot, with batteries added on top" width="750" height="835" loading="lazy" decoding="async">
+        <figcaption>Before: my first robot, with batteries added on top</figcaption>
+      </figure>
+      <figure>
+        <img src="balancing-robot/images/redesign-cad.jpg" alt="After: the redesign, planned with math first" width="1105" height="1198" loading="lazy" decoding="async">
+        <figcaption>After: the redesign, planned with math first</figcaption>
+      </figure>
+    </div>
+
+    <!-- VIDEO — the first robot -->
+    <figure class="bbot-video-fig fade-up">
+      <div class="bbot-video-wrap">
+        <video controls muted width="100%" playsinline preload="metadata" id="bbot-video">
+          <source src="assets/Bbot%20move.mp4" type="video/mp4">
+          Your browser doesn't support video playback.
+        </video>
+      </div>
+      <figcaption>Before: my first robot</figcaption>
+    </figure>
 
   </div>
 </section>
